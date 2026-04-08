@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: payment_db
+    environment:
+      POSTGRES_DB: payment_app
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d payment_app"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: payment_app
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: payment_app
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      JWT_SECRET: "change-me-in-production-super-secret"
+      PAYMENT_SECRET_KEY: "gfdmhghif38yrf9ew0jkf32"
+      APP_HOST: "0.0.0.0"
+      APP_PORT: "8000"
+      DEBUG: "false"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: on-failure
+
+volumes:
+  postgres_data:

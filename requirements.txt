@@ -1,0 +1,15 @@
+# Core async web + DB
+sanic==23.12.1
+sqlalchemy[asyncio]==2.0.29
+asyncpg==0.29.0
+
+# Alembic migrations (uses sync psycopg2 driver)
+alembic==1.13.1
+psycopg2-binary==2.9.9
+
+# Auth & security
+pyjwt==2.8.0
+bcrypt==4.1.2
+
+# Utilities
+python-dotenv==1.0.1
